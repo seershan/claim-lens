@@ -1,11 +1,79 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 body {
-  background-color: #000000;
-  color: #f4f4f5;
   font-family: var(--font-sans);
+  background-color: #f4f4f6;
+  color: #09090b;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark body {
+  background-color: #050505;
+  color: #f4f4f5;
+}
+
+/* Subtle monochrome ambient light so frosted glass has visible depth */
+.ambient-canvas {
+  background-color: #f3f3f5;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(0, 0, 0, 0.08) 0px, transparent 45%),
+    radial-gradient(at 85% 20%, rgba(0, 0, 0, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(0, 0, 0, 0.06) 0px, transparent 50%);
+}
+
+.dark .ambient-canvas {
+  background-color: #050505;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(255, 255, 255, 0.11) 0px, transparent 45%),
+    radial-gradient(at 85% 20%, rgba(255, 255, 255, 0.07) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(255, 255, 255, 0.06) 0px, transparent 50%);
+}
+
+/* Frosted glass surfaces */
+.glass-header {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass-header {
+  background: rgba(10, 10, 10, 0.68);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 30px -12px rgba(0, 0, 0, 0.12);
+}
+
+.dark .glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+.glass-subcard {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass-subcard {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }

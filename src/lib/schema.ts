@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 
 export const AnalyzeRequestSchema = z.object({
   text: z
@@ -51,6 +51,45 @@ export const AnalysisResultSchema = z.object({
   sentences: z.array(SentenceAnalysisSchema),
 });
 
+export const VerifyRequestSchema = z.object({
+  claim: z.string().trim().min(5).max(1000),
+  query: z.string().trim().min(3).max(300),
+});
+
+export const VerdictSchema = z.enum([
+  "supported",
+  "refuted",
+  "misleading",
+  "unverifiable",
+]);
+
+export const GeminiVerdictSchema = z.object({
+  verdict: VerdictSchema.describe(
+    "supported if evidence confirms it, refuted if evidence contradicts it, misleading if partially true or exaggerated, unverifiable if evidence is insufficient."
+  ),
+  confidence: z
+    .number()
+    .int()
+    .min(0)
+    .max(100)
+    .describe("0-100 confidence in the verdict based strictly on the provided sources."),
+  explanation: z
+    .string()
+    .describe("Two-sentence maximum summary explaining what the web sources show."),
+});
+
+export const VerifySourceSchema = z.object({
+  title: z.string(),
+  url: z.string(),
+  snippet: z.string(),
+});
+
+export const VerifyResultSchema = GeminiVerdictSchema.extend({
+  sources: z.array(VerifySourceSchema),
+});
+
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 export type SentenceAnalysis = z.infer<typeof SentenceAnalysisSchema>;
 export type AnalysisResult = z.infer<typeof AnalysisResultSchema>;
+export type VerifyRequest = z.infer<typeof VerifyRequestSchema>;
+export type VerifyResult = z.infer<typeof VerifyResultSchema>;
